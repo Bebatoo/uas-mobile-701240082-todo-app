@@ -25,9 +25,7 @@ navigasi memakai `go_router`.
   koneksi internet.
 - **Antarmuka bahasa Indonesia**, termasuk nama hari dan bulan pada pemilih
   tanggal.
-- **Keadaan kosong dan gagal** selalu menyebut sebab dan langkah berikutnya,
-  bukan sekadar "tidak ada data".
-
+- **Keadaan kosong dan gagal** selalu menyebut sebab dan langkah berikutnya.
 ## Struktur proyek
 
 ```
@@ -67,9 +65,7 @@ CREATE TABLE tasks (
 );
 ```
 
-Tanggal dan waktu disimpan dalam bentuk ISO supaya bisa diurutkan dan
-dibandingkan langsung oleh SQLite, lalu diformat ke bahasa Indonesia saat
-ditampilkan.
+
 
 ## Menjalankan
 
@@ -120,10 +116,3 @@ menjadi acuan, karena contoh itu membawa masalah yang muncul saat dipakai:
    tambah ulang hanya untuk membetulkan judul.
 5. **`isLoading` dan `errorMessage` ada di state**, jadi layar bisa
    membedakan "sedang memuat", "gagal dimuat", dan "memang kosong".
-
-## Riwayat commit
-
-Setiap berkas sumber di-commit terpisah dengan pesan yang menyebut perannya,
-sehingga riwayat commit bisa dibaca sebagai urutan pembangunan aplikasi
-(utils → model → datasource → repository → state → widget → layar → rute →
-aplikasi → test → dokumentasi).
