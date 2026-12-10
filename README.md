@@ -1,4 +1,4 @@
-# Tugas Saya — Aplikasi Todo List (UAS Mobile)
+# Aplikasi Todo List (UAS Mobile)
 
 Aplikasi daftar tugas harian untuk Android yang dibangun dengan Flutter.
 Data disimpan di SQLite lewat `sqflite`, state dikelola dengan Riverpod, dan
@@ -8,8 +8,8 @@ navigasi memakai `go_router`.
 |---|---|
 | Nama | Albatin Novriyadi |
 | NIM | 701240082 |
-| Program studi | Sistem Informasi, UIN STS Jambi |
-| Mata kuliah | UAS Mobile |
+| Program studi | Sistem Informasi |
+| Mata kuliah | UAS Pemograman Mobile |
 | Framework | Flutter 3.47 (Dart 3.13) |
 
 ## Fitur
