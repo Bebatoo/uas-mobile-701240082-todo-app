@@ -78,7 +78,7 @@ class TaskDetailsSheet extends ConsumerWidget {
               const SizedBox(height: 10),
               _DetailRow(
                 icon: Icons.schedule,
-                text: '${Helpers.formatTimeIso(task.time)} WIB',
+                text: Helpers.formatTimeIso(task.time),
               ),
               if (task.note.isNotEmpty) ...[
                 const SizedBox(height: 20),
@@ -145,18 +145,19 @@ class TaskDetailsSheet extends ConsumerWidget {
   }
 
   Future<void> _toggle(BuildContext context, WidgetRef ref) async {
-    final messengerContext = context;
     final error = await ref.read(tasksProvider.notifier).toggleCompleted(task);
-    if (!messengerContext.mounted) return;
-    Navigator.of(messengerContext).pop();
-    if (error == null) {
-      AppAlerts.showMessage(
-        messengerContext,
-        task.isCompleted ? 'Tugas dikembalikan ke daftar' : 'Tugas selesai',
-      );
-    } else {
-      AppAlerts.showError(messengerContext, error);
+    if (!context.mounted) return;
+
+    if (error != null) {
+      AppAlerts.showError(context, error);
+      return;
     }
+
+    AppAlerts.showMessage(
+      context,
+      task.isCompleted ? 'Tugas dikembalikan ke daftar' : 'Tugas selesai',
+    );
+    Navigator.of(context).pop();
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
@@ -166,15 +167,16 @@ class TaskDetailsSheet extends ConsumerWidget {
     );
     if (!confirmed || !context.mounted) return;
 
-    final messengerContext = context;
     final error = await ref.read(tasksProvider.notifier).deleteTask(task);
-    if (!messengerContext.mounted) return;
-    Navigator.of(messengerContext).pop();
-    if (error == null) {
-      AppAlerts.showMessage(messengerContext, 'Tugas dihapus');
-    } else {
-      AppAlerts.showError(messengerContext, error);
+    if (!context.mounted) return;
+
+    if (error != null) {
+      AppAlerts.showError(context, error);
+      return;
     }
+
+    AppAlerts.showMessage(context, 'Tugas dihapus');
+    Navigator.of(context).pop();
   }
 }
 
