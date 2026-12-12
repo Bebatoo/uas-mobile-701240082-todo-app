@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.albatinnovriyadi.uas_mobile_todo"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 dan androidx.core mensyaratkan compileSdk 37.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
