@@ -26,6 +26,9 @@ navigasi memakai `go_router`.
 - **Antarmuka bahasa Indonesia**, termasuk nama hari dan bulan pada pemilih
   tanggal.
 - **Keadaan kosong dan gagal** selalu menyebut sebab dan langkah berikutnya.
+- **Pengingat terjadwal**: dari rincian tugas, pengguna memilih jeda 5 menit
+  sampai 1 hari; notifikasi muncul walau aplikasi sudah ditutup.
+
 ## Struktur proyek
 
 ```
@@ -43,6 +46,7 @@ lib/
 │   ├── date_provider.dart        Tanggal yang sedang dilihat
 │   └── task/                     TaskState, TaskNotifier, tasksProvider
 ├── screens/                      HomeScreen, TaskFormScreen
+├── services/                     NotificationService untuk pengingat lokal
 ├── utils/                        Helper tanggal, kategori, snackbar, kunci DB
 └── widgets/                      TaskTile, TaskDetailsSheet, EmptyState, dll.
 ```
@@ -67,6 +71,22 @@ CREATE TABLE tasks (
 
 
 
+## Pengingat
+
+Di rincian tugas ada tombol **Ingatkan saya** dengan pilihan jeda 5, 15, 30
+menit, 1 jam, 3 jam, atau 1 hari. Notifikasi dijadwalkan oleh sistem Android
+(`flutter_local_notifications` + `timezone`), jadi tetap muncul saat aplikasi
+ditutup dan tanpa internet. Ini notifikasi lokal, bukan pesan dari server.
+
+- Izin `POST_NOTIFICATIONS` diminta saat pengingat pertama dipasang.
+- Kalau izin alarm presisi (`SCHEDULE_EXACT_ALARM`) belum diberikan, pengingat
+  tetap dipasang memakai mode tidak presisi, sehingga bisa bergeser beberapa
+  menit ketika perangkat dalam mode hemat daya.
+- Satu tugas punya satu pengingat: memasang jeda baru menggantikan yang lama.
+- Pengingat dibatalkan otomatis saat tugas ditandai selesai atau dihapus.
+- Jadwal dipulihkan setelah perangkat menyala ulang lewat
+  `ScheduledNotificationBootReceiver`.
+
 ## Menjalankan
 
 ```bash
@@ -82,7 +102,7 @@ Windows desktop maupun web.
 
 ```bash
 flutter analyze      # tidak ada temuan
-flutter test         # 27 test lulus
+flutter test         # 33 test lulus
 ```
 
 Cakupan test:
@@ -95,6 +115,10 @@ Cakupan test:
   hapus, dan jalur kegagalan penyimpanan memakai repository tiruan.
 - `test/widgets/widgets_test.dart` — `EmptyState` dan `TaskTile` beserta
   aksinya.
+- `test/utils/reminder_option_test.dart` — pilihan jeda pengingat dan id
+  notifikasi per tugas.
+- `test/widgets/reminder_sheet_test.dart` — memilih jeda menutup sheet dengan
+  pilihan yang benar.
 
 ## Catatan rancangan
 
