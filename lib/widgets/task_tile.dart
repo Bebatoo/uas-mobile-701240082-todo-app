@@ -71,28 +71,20 @@ class TaskTile extends StatelessWidget {
                       children: [
                         Icon(Icons.schedule, size: 14, color: subtitleColor),
                         const SizedBox(width: 4),
-                        Text(
-                          Helpers.formatTimeIso(task.time),
-                          style: texts.bodySmall?.copyWith(color: subtitleColor),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          task.category.label,
-                          style: texts.bodySmall?.copyWith(color: subtitleColor),
-                        ),
-                        if (task.note.isNotEmpty) ...[
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Text(
-                              task.note,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: texts.bodySmall?.copyWith(
-                                color: subtitleColor,
-                              ),
+                        Flexible(
+                          child: Text(
+                            task.note.isEmpty
+                                ? '${Helpers.formatTimeIso(task.time)} · '
+                                      '${task.category.label}'
+                                : '${Helpers.formatTimeIso(task.time)} · '
+                                      '${task.category.label} · ${task.note}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: texts.bodySmall?.copyWith(
+                              color: subtitleColor,
                             ),
                           ),
-                        ],
+                        ),
                       ],
                     ),
                   ],
