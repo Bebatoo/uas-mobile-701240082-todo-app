@@ -79,8 +79,10 @@ void main() {
       );
 
       expect(find.text('Kirim revisi proposal'), findsOneWidget);
-      expect(find.text('09.30'), findsOneWidget);
-      expect(find.text('Pendidikan'), findsOneWidget);
+      expect(
+        find.text('09.30 · Pendidikan · Lampirkan bab 3'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('kotak centang memanggil onToggle', (tester) async {
