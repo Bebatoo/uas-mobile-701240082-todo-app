@@ -42,7 +42,7 @@ untuk diunggah ke Play Store.
 - **Antarmuka bahasa Indonesia**, termasuk nama hari dan bulan pada pemilih
   tanggal.
 - **Keadaan kosong dan gagal** selalu menyebut sebab dan langkah berikutnya.
-- **Pengingat terjadwal**: dari rincian tugas, pengguna memilih jeda 5 menit
+- **Notifikasi**: dari rincian tugas, pengguna memilih jeda 5 menit
   sampai 1 hari; notifikasi muncul walau aplikasi sudah ditutup.
 
 ## Struktur proyek
