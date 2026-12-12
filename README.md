@@ -25,8 +25,6 @@ adb install -r todo-v1.0.0.apk
 ```
 
 SHA-256 `b718440507f3b25c8c4cf7be342e36d5e2f6cde64148f9e828a4fda89243f5c8`.
-APK ditandatangani dengan kunci debug: cukup untuk dipasang langsung, bukan
-untuk diunggah ke Play Store.
 
 ## Fitur
 
@@ -67,7 +65,7 @@ lib/
 └── widgets/                      TaskTile, TaskDetailsSheet, EmptyState, dll.
 ```
 
-Alur data satu arah: `TaskFormScreen` → `TaskNotifier` → `TaskRepository` →
+Alur data: `TaskFormScreen` → `TaskNotifier` → `TaskRepository` →
 `TaskDatasource` → SQLite, lalu `TaskNotifier` memuat ulang daftar dan UI
 membangun ulang dari `tasksProvider`.
 
@@ -87,7 +85,7 @@ CREATE TABLE tasks (
 
 
 
-## Pengingat
+## Notifikasi
 
 Di rincian tugas ada tombol **Ingatkan saya** dengan pilihan jeda 5, 15, 30
 menit, 1 jam, 3 jam, atau 1 hari. Notifikasi dijadwalkan oleh sistem Android
@@ -118,7 +116,7 @@ Windows desktop maupun web.
 
 ```bash
 flutter analyze      # tidak ada temuan
-flutter test         # 33 test lulus
+flutter test         # 33 ujitest lulus
 ```
 
 Cakupan test:
@@ -136,5 +134,4 @@ Cakupan test:
 - `test/widgets/reminder_sheet_test.dart` — memilih jeda menutup sheet dengan
   pilihan yang benar.
 
- di state**, jadi layar bisa
-   membedakan "sedang memuat", "gagal dimuat", dan "memang kosong".
+ 
