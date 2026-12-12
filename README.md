@@ -101,18 +101,18 @@ ditutup dan tanpa internet. Ini notifikasi lokal, bukan pesan dari server.
 - Jadwal dipulihkan setelah perangkat menyala ulang lewat
   `ScheduledNotificationBootReceiver`.
 
-## Menjalankan
+## Run The App
 
 ```bash
 flutter pub get
-flutter run          # butuh perangkat atau emulator Android
+flutter run          # membutuhkan perangkat mobile atau emulator Android 
 flutter build apk --debug
 ```
 
 `sqflite` memakai SQLite bawaan Android, jadi aplikasi ini tidak berjalan di
 Windows desktop maupun web.
 
-## Pemeriksaan mutu
+## Pemeriksaan layakuji
 
 ```bash
 flutter analyze      # tidak ada temuan
