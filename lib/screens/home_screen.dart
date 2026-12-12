@@ -60,7 +60,7 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            ..._buildBody(context, ref, taskState, pending, completed),
+            ..._buildBody(ref, taskState, pending, completed),
           ],
         ),
       ),
@@ -68,7 +68,6 @@ class HomeScreen extends ConsumerWidget {
   }
 
   List<Widget> _buildBody(
-    BuildContext context,
     WidgetRef ref,
     TaskState taskState,
     List<Task> pending,
@@ -108,10 +107,8 @@ class HomeScreen extends ConsumerWidget {
           child: EmptyState(
             icon: Icons.event_available_outlined,
             title: 'Belum ada tugas',
-            message: 'Tidak ada tugas untuk tanggal ini. '
-                'Tambahkan tugas supaya hari Anda punya rencana.',
-            actionLabel: 'Tambah tugas',
-            onAction: () => context.push(RouteLocation.taskForm),
+            message: 'Tidak ada tugas untuk tanggal ini. Tekan tombol '
+                'tambah tugas di kanan bawah untuk membuatnya.',
           ),
         ),
       ];
