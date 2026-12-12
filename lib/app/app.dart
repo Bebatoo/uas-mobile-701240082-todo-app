@@ -11,7 +11,7 @@ class UasTodoApp extends ConsumerWidget {
     final router = ref.watch(routesProvider);
 
     return MaterialApp.router(
-      title: 'Tugas Saya',
+      title: 'todo',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       locale: const Locale('id', 'ID'),
