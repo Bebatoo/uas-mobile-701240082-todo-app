@@ -41,22 +41,27 @@ class HomeScreen extends ConsumerWidget {
           slivers: [
             SliverAppBar(
               pinned: true,
-              expandedHeight: 208,
+              toolbarHeight: 78,
               backgroundColor: colors.primary,
               foregroundColor: colors.onPrimary,
               surfaceTintColor: Colors.transparent,
               titleSpacing: 20,
-              title: const Text('Tugas Saya'),
-              flexibleSpace: FlexibleSpaceBar(
-                collapseMode: CollapseMode.pin,
-                background: _DayHeader(
-                  date: selectedDate,
+              title: _HeaderTitle(
+                date: selectedDate,
+                showBackToToday: !Helpers.isSameDay(
+                  selectedDate,
+                  DateTime.now(),
+                ),
+                onPickDate: () => _pickDate(context, ref, selectedDate),
+                onBackToToday: () => ref
+                    .read(selectedDateProvider.notifier)
+                    .state = DateUtils.dateOnly(DateTime.now()),
+              ),
+              bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(46),
+                child: _HeaderProgress(
                   completed: completed.length,
                   total: dayTasks.length,
-                  onPickDate: () => _pickDate(context, ref, selectedDate),
-                  onBackToToday: () => ref
-                      .read(selectedDateProvider.notifier)
-                      .state = DateUtils.dateOnly(DateTime.now()),
                 ),
               ),
             ),
@@ -207,18 +212,16 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _DayHeader extends StatelessWidget {
-  const _DayHeader({
+class _HeaderTitle extends StatelessWidget {
+  const _HeaderTitle({
     required this.date,
-    required this.completed,
-    required this.total,
+    required this.showBackToToday,
     required this.onPickDate,
     required this.onBackToToday,
   });
 
   final DateTime date;
-  final int completed;
-  final int total;
+  final bool showBackToToday;
   final VoidCallback onPickDate;
   final VoidCallback onBackToToday;
 
@@ -226,80 +229,100 @@ class _DayHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final texts = context.texts;
-    final topInset = MediaQuery.paddingOf(context).top;
-    final isToday = Helpers.isSameDay(date, DateTime.now());
-    final progress = total == 0 ? 0.0 : completed / total;
 
     return MediaQuery.withClampedTextScaling(
-      maxScaleFactor: 1.2,
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(20, topInset + kToolbarHeight + 8, 20, 16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+      maxScaleFactor: 1.3,
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Flexible(
-                  child: Material(
-                    color: colors.onPrimary.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(999),
-                    child: InkWell(
-                      onTap: onPickDate,
-                      borderRadius: BorderRadius.circular(999),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 10,
+                Text(
+                  'todo',
+                  style: texts.titleLarge?.copyWith(
+                    color: colors.onPrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 1),
+                InkWell(
+                  onTap: onPickDate,
+                  borderRadius: BorderRadius.circular(6),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.calendar_today_outlined,
+                          size: 13,
+                          color: colors.onPrimary.withValues(alpha: 0.85),
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.calendar_today_outlined,
-                              size: 16,
-                              color: colors.onPrimary,
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            Helpers.formatFullDate(date),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: texts.bodySmall?.copyWith(
+                              color: colors.onPrimary.withValues(alpha: 0.9),
                             ),
-                            const SizedBox(width: 8),
-                            Flexible(
-                              child: Text(
-                                Helpers.formatFullDate(date),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: texts.labelLarge?.copyWith(
-                                  color: colors.onPrimary,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
+                      ],
                     ),
                   ),
                 ),
-                if (!isToday) ...[
-                  const SizedBox(width: 4),
-                  TextButton(
-                    onPressed: onBackToToday,
-                    style: TextButton.styleFrom(
-                      foregroundColor: colors.onPrimary,
-                      minimumSize: const Size(0, 44),
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                    ),
-                    child: const Text('Hari ini'),
-                  ),
-                ],
               ],
             ),
-            const SizedBox(height: 12),
+          ),
+          if (showBackToToday)
+            TextButton(
+              onPressed: onBackToToday,
+              style: TextButton.styleFrom(
+                foregroundColor: colors.onPrimary,
+                minimumSize: const Size(0, 40),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+              ),
+              child: const Text('Hari ini'),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeaderProgress extends StatelessWidget {
+  const _HeaderProgress({required this.completed, required this.total});
+
+  final int completed;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final texts = context.texts;
+    final progress = total == 0 ? 0.0 : completed / total;
+
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.3,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Text(
               Helpers.progressLabel(completed, total),
-              style: texts.bodyMedium?.copyWith(
-                color: colors.onPrimary.withValues(alpha: 0.92),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: texts.bodySmall?.copyWith(
+                color: colors.onPrimary.withValues(alpha: 0.9),
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             ClipRRect(
               borderRadius: BorderRadius.circular(999),
               child: LinearProgressIndicator(
