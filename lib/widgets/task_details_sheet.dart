@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:uas_mobile_todo/config/config.dart';
 import 'package:uas_mobile_todo/data/data.dart';
 import 'package:uas_mobile_todo/providers/providers.dart';
+import 'package:uas_mobile_todo/services/services.dart';
 import 'package:uas_mobile_todo/utils/utils.dart';
+import 'package:uas_mobile_todo/widgets/reminder_sheet.dart';
 
 /// Rincian satu tugas beserta aksi ubah, tandai selesai, dan hapus.
 class TaskDetailsSheet extends ConsumerWidget {
@@ -122,6 +124,14 @@ class TaskDetailsSheet extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 4),
+              if (!task.isCompleted) ...[
+                FilledButton.tonalIcon(
+                  onPressed: () => _setReminder(context, ref),
+                  icon: const Icon(Icons.notifications_none, size: 18),
+                  label: const Text('Ingatkan saya'),
+                ),
+                const SizedBox(height: 4),
+              ],
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
@@ -144,6 +154,26 @@ class TaskDetailsSheet extends ConsumerWidget {
     router.push(RouteLocation.taskForm, extra: task);
   }
 
+  Future<void> _setReminder(BuildContext context, WidgetRef ref) async {
+    final option = await ReminderSheet.show(context);
+    if (option == null || !context.mounted) return;
+
+    final error = await ref
+        .read(notificationServiceProvider)
+        .scheduleTaskReminder(task: task, option: option);
+    if (!context.mounted) return;
+
+    if (error != null) {
+      AppAlerts.showError(context, error);
+      return;
+    }
+
+    final at = Helpers.formatTime(
+      TimeOfDay.fromDateTime(DateTime.now().add(option.duration)),
+    );
+    AppAlerts.showMessage(context, 'Pengingat dipasang untuk pukul $at');
+  }
+
   Future<void> _toggle(BuildContext context, WidgetRef ref) async {
     final error = await ref.read(tasksProvider.notifier).toggleCompleted(task);
     if (!context.mounted) return;
@@ -151,6 +181,12 @@ class TaskDetailsSheet extends ConsumerWidget {
     if (error != null) {
       AppAlerts.showError(context, error);
       return;
+    }
+
+    if (!task.isCompleted) {
+      // Tugas yang sudah selesai tidak perlu pengingat lagi.
+      await ref.read(notificationServiceProvider).cancelTaskReminder(task.id);
+      if (!context.mounted) return;
     }
 
     AppAlerts.showMessage(
@@ -168,6 +204,9 @@ class TaskDetailsSheet extends ConsumerWidget {
     if (!confirmed || !context.mounted) return;
 
     final error = await ref.read(tasksProvider.notifier).deleteTask(task);
+    if (error == null) {
+      await ref.read(notificationServiceProvider).cancelTaskReminder(task.id);
+    }
     if (!context.mounted) return;
 
     if (error != null) {
