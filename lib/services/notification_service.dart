@@ -80,7 +80,7 @@ class NotificationService {
     final permitted = await android.requestNotificationsPermission() ?? false;
     if (!permitted) {
       return 'Izin notifikasi belum aktif. Buka Pengaturan > Aplikasi > '
-          'Tugas Saya > Notifikasi, lalu izinkan.';
+          'todo > Notifikasi, lalu izinkan.';
     }
 
     // Tanpa izin alarm presisi, notifikasi tetap dipasang tetapi waktunya
