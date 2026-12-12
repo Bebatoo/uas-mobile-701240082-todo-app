@@ -136,23 +136,5 @@ Cakupan test:
 - `test/widgets/reminder_sheet_test.dart` — memilih jeda menutup sheet dengan
   pilihan yang benar.
 
-## Catatan rancangan
-
-Beberapa hal sengaja dibuat berbeda dari contoh aplikasi todo Riverpod yang
-menjadi acuan, karena contoh itu membawa masalah yang muncul saat dipakai:
-
-1. **Tanggal disimpan ISO, bukan hasil `DateFormat`.** Contoh menyimpan
-   `Dec 10, 2026` lalu mem-parse ulang dengan pola yang sama; hasilnya rusak
-   begitu bahasa perangkat berubah. Di sini database menyimpan `2026-12-10`
-   dan format tampilan dibuat saat render.
-2. **Tanggal filter dan tanggal form dipisah.** Pada contoh keduanya memakai
-   satu provider, sehingga memilih tanggal saat menambah tugas ikut mengubah
-   daftar yang sedang dilihat. Sekarang `selectedDateProvider` hanya untuk
-   halaman utama, sedangkan form menyimpan tanggalnya sendiri.
-3. **`insert` tidak menyertakan `id`.** Menyertakan `id` bernilai `null`
-   membuat SQLite tidak memberi nomor baru pada sebagian versi, sehingga
-   tugas baru bisa saling menimpa.
-4. **Ada layar ubah**, sehingga CRUD lengkap dan tidak perlu hapus lalu
-   tambah ulang hanya untuk membetulkan judul.
-5. **`isLoading` dan `errorMessage` ada di state**, jadi layar bisa
+ di state**, jadi layar bisa
    membedakan "sedang memuat", "gagal dimuat", dan "memang kosong".
