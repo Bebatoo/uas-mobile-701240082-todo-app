@@ -90,7 +90,7 @@ CREATE TABLE tasks (
 Di rincian tugas ada tombol **Ingatkan saya** dengan pilihan jeda 5, 15, 30
 menit, 1 jam, 3 jam, atau 1 hari. Notifikasi dijadwalkan oleh sistem Android
 (`flutter_local_notifications` + `timezone`), jadi tetap muncul saat aplikasi
-ditutup dan tanpa internet. Ini notifikasi lokal, bukan pesan dari server.
+ditutup dan tanpa internet. 
 
 - Izin `POST_NOTIFICATIONS` diminta saat pengingat pertama dipasang.
 - Kalau izin alarm presisi (`SCHEDULE_EXACT_ALARM`) belum diberikan, pengingat
