@@ -12,6 +12,22 @@ navigasi memakai `go_router`.
 | Mata kuliah | UAS Pemograman Mobile |
 | Framework | Flutter 3.47 (Dart 3.13) |
 
+## Unduh
+
+APK rilis: **todo v1.0.0** — 53,5 MB (Android, semua arsitektur)
+
+<https://github.com/Bebatoo/uas-mobile-701240082-todo-app/releases/latest>
+
+Pasang lewat pengelola berkas di HP, atau dari komputer:
+
+```bash
+adb install -r todo-v1.0.0.apk
+```
+
+SHA-256 `b718440507f3b25c8c4cf7be342e36d5e2f6cde64148f9e828a4fda89243f5c8`.
+APK ditandatangani dengan kunci debug: cukup untuk dipasang langsung, bukan
+untuk diunggah ke Play Store.
+
 ## Fitur
 
 - **CRUD penuh**: tambah tugas, ubah, hapus, dan tandai selesai/belum selesai.
