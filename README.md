@@ -14,17 +14,17 @@ navigasi memakai `go_router`.
 
 ## Unduh
 
-APK rilis: **todo v1.0.0** — 53,5 MB (Android, semua arsitektur)
+APK rilis: **todo v1.0.1** — 53,5 MB (Android, semua arsitektur)
 
 <https://github.com/Bebatoo/uas-mobile-701240082-todo-app/releases/latest>
 
 Pasang lewat pengelola berkas di HP, atau dari komputer:
 
 ```bash
-adb install -r todo-v1.0.0.apk
+adb install -r todo-v1.0.1.apk
 ```
 
-SHA-256 `b718440507f3b25c8c4cf7be342e36d5e2f6cde64148f9e828a4fda89243f5c8`.
+SHA-256 `a2ce69bcc48dd780b91196c472a32f3f067b5056c4ec9087d36f16f56b917c7c`.
 
 ## Fitur
 
